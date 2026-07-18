@@ -1,0 +1,15 @@
+## Telegram-бот с голосом (Hermes Agent)
+
+Описание:
+Telegram-бот для личного пользования с распознаванием голоса на базе Hermes Agent от Nous Research + Polza AI. Создан в рамках ДЗ ИИ621 HW22: настройка custom endpoint, активация Holographic memory (SQLite + FTS5), файл правил для долгосрочного хранения фактов, запись в MEMORY.md. Голосовое распознавание — локальный faster-whisper (без API-ключа).
+
+Фичи:
+- Hermes Agent + Polza AI (OpenAI-совместимый API)
+- Telegram gateway через BotFather
+- Голосовой режим: faster-whisper локально
+- Holographic memory: fact_store, fact_feedback, trust scoring
+- Файл правил .hermes.md для работы с памятью
+- Краткая память MEMORY.md (2 200 символов)
+
+Скриншот:
+hermes_telegram_bot.png — распознавание голоса в Telegram

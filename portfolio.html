@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Портфолио проектов</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f5f5fa;
+      color: #2d2d3a;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      color: #6b6b80;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #d0d0de;
+    }
+    .ref-note {
+      color: #8888a0;
+      font-size: 0.8rem;
+      margin: 12px 0 40px;
+      font-style: italic;
+    }
+    .project {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 28px;
+      border: 1px solid #e0e0ee;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      transition: border-color 0.2s;
+    }
+    .project:hover { border-color: #c0c0d8; }
+    .project h2 {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+      color: #1a1a2e;
+    }
+    .project .desc {
+      color: #4a4a5a;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .screenshots {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .screenshots figure {
+      background: #f0f0f8;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #ddddee;
+    }
+    .screenshots figure img {
+      width: 100%;
+      display: block;
+      cursor: pointer;
+    }
+    .screenshots figcaption {
+      font-size: 0.78rem;
+      color: #6b6b80;
+      padding: 6px 10px;
+      text-align: center;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .features li {
+      list-style: none;
+      font-size: 0.88rem;
+      color: #4a4a5a;
+      padding-left: 20px;
+      position: relative;
+    }
+    .features li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: #7c3aed;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.88);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      cursor: pointer;
+    }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 8px;
+    }
+    .lightbox.show { display: flex; }
+
+    @media (max-width: 640px) {
+      .project { padding: 20px; }
+      .screenshots { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Портфолио проектов</h1>
+  <p class="subtitle">Проекты, созданные с помощью AI-агентов в рамках курса &quot;Искуственный интеллект: нейросети для увеличения дохода&quot;</p>
+  <p class="ref-note">***Названия проектов указаны только для референса!</p>
+
+  <!-- 1. Snake Game -->
+  <div class="project">
+    <h2>Snake Game</h2>
+    <p class="desc">
+      Классическая аркадная игра «Змейка» с русским интерфейсом. Управление стрелками/WASD,
+      сбор еды, прирост длины, Game Over при столкновении со стеной или хвостом, рестарт по R.
+    </p>
+    <ul class="features">
+      <li>Запрет разворота на 180°</li>
+      <li>Счётчик очков на экране</li>
+      <li>Экран Game Over с рестартом</li>
+      <li>Сборка в .exe через PyInstaller</li>
+    </ul>
+    <div class="screenshots">
+      <figure>
+        <img src="portfolio_assets/snake_game.png" alt="Snake Game" onclick="openLightbox(this.src)">
+        <figcaption>Игровой процесс</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- 2. Mario -->
+  <div class="project">
+    <h2>Mario</h2>
+    <p class="desc">
+      2D-платформер: игрок управляет фигуркой, прыгает по платформам,
+      собирает бонусы, сражается с врагами. Три уровня сложности,
+      система рекордов, 11 задач реализации (TDD-подход), полный русский интерфейс.
+    </p>
+    <ul class="features">
+      <li>Три уровня с возрастающей сложностью</li>
+      <li>Враги</li>
+      <li>Бонусы</li>
+      <li>Обычный и высокий прыжок (Ctrl+↑)</li>
+      <li>Атака (Ctrl+Shift)</li>
+      <li>Пауза (P), перезапуск (R), меню (M)</li>
+      <li>Система рекордов (score/time)</li>
+      <li>Сборка .exe через PyInstaller</li>
+      <li>AGENTS.md — полная инструкция для AI-агентов</li>
+    </ul>
+    <div class="screenshots">
+      <figure>
+        <img src="portfolio_assets/mario_game.png" alt="Mario — игровой процесс" onclick="openLightbox(this.src)">
+        <figcaption>Игровой процесс</figcaption>
+      </figure>
+      <figure>
+        <img src="portfolio_assets/mario_win.png" alt="Mario — победа уровень 1" onclick="openLightbox(this.src)">
+        <figcaption>Победа — уровень 1</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- 3. Audio Converter + Media Converter -->
+  <div class="project">
+    <h2>Media Converter</h2>
+    <p class="desc">
+      Инструмент для работы с медиа. Десктопное приложение для массовой конвертации
+      изображений, аудио и видео в различные форматы, извлечения звука из видео
+      и склейки аудиофайлов.
+    </p>
+    <div class="screenshots">
+      <figure>
+        <img src="portfolio_assets/audio_gui_main.png" alt="Главный экран" onclick="openLightbox(this.src)">
+        <figcaption>Главный экран</figcaption>
+      </figure>
+      <figure>
+        <img src="portfolio_assets/audio_settings.png" alt="Настройки" onclick="openLightbox(this.src)">
+        <figcaption>Панель настроек</figcaption>
+      </figure>
+      <figure>
+        <img src="portfolio_assets/audio_in_process.png" alt="Процесс конвертации" onclick="openLightbox(this.src)">
+        <figcaption>Процесс конвертации</figcaption>
+      </figure>
+      <figure>
+        <img src="portfolio_assets/audio_done.png" alt="Статус Done — аудио" onclick="openLightbox(this.src)">
+        <figcaption>Статус Done — аудио</figcaption>
+      </figure>
+      <figure>
+        <img src="portfolio_assets/audio_image_done.png" alt="Статус Done — изображения" onclick="openLightbox(this.src)">
+        <figcaption>Статус Done — изображения</figcaption>
+      </figure>
+      <figure>
+        <img src="portfolio_assets/audio_video_done.png" alt="Статус Done — видео/аудио" onclick="openLightbox(this.src)">
+        <figcaption>Статус Done — видео/аудио</figcaption>
+      </figure>
+      <figure>
+        <img src="portfolio_assets/audio_merge_done.png" alt="Статус Done — склейка" onclick="openLightbox(this.src)">
+        <figcaption>Статус Done — склейка</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- 4. Image Studio -->
+  <div class="project">
+    <h2>Image Studio</h2>
+    <div class="tech">
+    <p class="desc">
+      Десктопная студия для пакетной генерации изображений через AI.
+      Визуальный конструктор рецептов: пользователь собирает блоки (ассеты, промпты, модели),
+      компилирует их в задачи для генерации и запускает очередь генерации.
+      Поддержка Polza AI и OpenRouter. Полная история генераций в локальной галерее.
+    </p>
+    <ul class="features">
+      <li>Визуальный конструктор рецептов (блоки asset + prompt)</li>
+      <li>Два режима: одинаковые ассеты + много промптов и уникальные задачи</li>
+      <li>Провайдеры: Polza AI, OpenRouter</li>
+      <li>Очередь генерации с прогрессом, отменой, повтором</li>
+      <li>Галерея с историей: промпт, ассеты, модель, стоимость, токены</li>
+    </ul>
+    <div class="screenshots">
+      <figure>
+        <img src="portfolio_assets/image_studio_1.png" alt="Image Studio — интерфейс" onclick="openLightbox(this.src)">
+        <figcaption>Интерфейс студии</figcaption>
+      </figure>
+      <figure>
+        <img src="portfolio_assets/image_studio_2.png" alt="Image Studio — конструктор" onclick="openLightbox(this.src)">
+        <figcaption>Конструктор рецептов</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- 5. Prolaser Sale Bot -->
+  <div class="project">
+    <h2>@katy_prodlaser_bot</h2>
+    <p class="desc">
+      Telegram-бот для федеральной сети клиник лазерной эпиляции PRODLASER
+      (23+ клиники по РФ, специализация с 2016). Консультирует клиентов: отвечает
+      на вопросы об услуге, обрабатывает возражения, записывает на приём.
+      Работает по ролевой модели — выступает как вежливый консультант Екатерина,
+      использует мягкие продажи и базу знаний из 15+ FAQ-блоков.
+    </p>
+    <ul class="features">
+      <li>Ролевая модель: консультант + продавец</li>
+      <li>База знаний: процедуры, противопоказания, оборудование</li>
+      <li>Обработка возражений (цена, боль, безопасность)</li>
+      <li>Цель — запись на приём / заявка / контакт</li>
+      <li>База знаний в PDF и MD</li>
+      <li>Контекстная цепочка: приветствие → тип запроса → ответ → продажа</li>
+    </ul>
+    <div class="screenshots">
+      <figure>
+        <img src="portfolio_assets/Prodlaser_bot.png" alt="@katy_prodlaser_bot" onclick="openLightbox(this.src)">
+        <figcaption>Работа бота-консультанта</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- 6. Hermes Telegram Bot -->
+  <div class="project">
+    <h2>Telegram-бот с голосом (Hermes Agent)</h2>
+    <p class="desc">
+      Telegram-бот для личного пользования с распознаванием голоса на базе
+      Hermes Agent от Nous Research + Polza AI. Голосовое распознавание —
+      локальный faster-whisper (без API-ключа).
+    </p>
+    <ul class="features">
+      <li>Голосовой режим: faster-whisper локально</li>
+    </ul>
+    <div class="screenshots">
+      <figure>
+        <img src="portfolio_assets/hermes_telegram_bot.png" alt="Telegram-бот с голосом" onclick="openLightbox(this.src)">
+        <figcaption>Распознавание голоса в Telegram</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+function openLightbox(src) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('show');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('show');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>

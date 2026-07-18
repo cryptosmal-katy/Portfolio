@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Портфолио проектов</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0f0f13;
+      color: #e0e0e8;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      color: #888;
+      font-size: 1.05rem;
+      margin-bottom: 40px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #1e1e2a;
+    }
+    .project {
+      background: #16161f;
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 28px;
+      border: 1px solid #1e1e2a;
+      transition: border-color 0.2s;
+    }
+    .project:hover { border-color: #2a2a3e; }
+    .project h2 {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+    .project .tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 18px;
+    }
+    .project .tech span {
+      background: #1e1e2e;
+      color: #a5b4fc;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid #2a2a42;
+    }
+    .project .desc {
+      color: #b0b0c0;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .project .code-link {
+      display: inline-block;
+      color: #06b6d4;
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+    .project .code-link:hover { text-decoration: underline; }
+
+    .screenshots {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .screenshots figure {
+      background: #1a1a26;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #222;
+    }
+    .screenshots figure img {
+      width: 100%;
+      display: block;
+      cursor: pointer;
+    }
+    .screenshots figcaption {
+      font-size: 0.78rem;
+      color: #888;
+      padding: 6px 10px;
+      text-align: center;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .features li {
+      list-style: none;
+      font-size: 0.88rem;
+      color: #c0c0d0;
+      padding-left: 20px;
+      position: relative;
+    }
+    .features li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: #8b5cf6;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.88);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      cursor: pointer;
+    }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 8px;
+    }
+    .lightbox.show { display: flex; }
+
+    @media (max-width: 640px) {
+      .project { padding: 20px; }
+      .screenshots { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Портфолио проектов</h1>
+  <p class="subtitle">Проекты, созданные с помощью AI-агентов в рамках курса ИИ621</p>
+
+  <!-- 1. Snake Game -->
+  <div class="project">
+    <h2>Snake Game</h2>
+    <div class="tech">
+      <span>Python</span><span>Pyglet</span><span>PyInstaller</span>
+    </div>
+    <p class="desc">
+      Классическая аркадная игра «Змейка» с русским интерфейсом. Управление стрелками/WASD,
+      сбор еды, рост длины, Game Over при столкновении со стеной или хвостом, рестарт по R.
+    </p>
+    <ul class="features">
+      <li>Непрерывное движение с таймером ~150 мс</li>
+      <li>Запрет разворота на 180°</li>
+      <li>Счётчик очков на экране</li>
+      <li>Экран Game Over с рестартом</li>
+      <li>Сборка в .exe через PyInstaller</li>
+    </ul>
+    <p style="color:#555;font-size:0.85rem;margin-top:4px;">📁 C:\PROJECTS\Vibe_Coding\snake_game</p>
+  </div>
+
+  <!-- 2. Crypto-Mario -->
+  <div class="project">
+    <h2>Crypto-Mario</h2>
+    <div class="tech">
+      <span>Python</span><span>Pygame</span><span>PyInstaller</span><span>JSON</span>
+    </div>
+    <p class="desc">
+      2D-платформер с крипто-тематикой: игрок управляет Марио, прыгает по платформам-блокчейнам,
+      собирает BTC и ETH, сражается с китами и Binance. Три уровня сложности, система рекордов,
+      11 задач реализации (TDD-подход), полный русский интерфейс.
+    </p>
+    <ul class="features">
+      <li>Три уровня с возрастающей сложностью</li>
+      <li>Враги: Whale, Binance</li>
+      <li>Бонусы: BTC, ETH</li>
+      <li>Обычный и высокий прыжок (Ctrl+↑)</li>
+      <li>Атака (Ctrl+Shift)</li>
+      <li>Пауза (P), перезапуск (R), меню (M)</li>
+      <li>Система рекордов (score/time)</li>
+      <li>Звуки и музыка</li>
+      <li>Сборка .exe через PyInstaller</li>
+      <li>AGENTS.md — полная инструкция для AI-агентов</li>
+    </ul>
+    <p style="color:#555;font-size:0.85rem;margin-top:4px;">📁 C:\PROJECTS\Crypto-Mario</p>
+  </div>
+
+  <!-- 3. Audio & Media Converter -->
+  <div class="project">
+    <h2>Audio Converter + Media Converter</h2>
+    <div class="tech">
+      <span>Python</span><span>Flet</span><span>FFmpeg</span><span>Pillow</span><span>Typer</span><span>Rich</span><span>PyInstaller</span><span>Pytest</span>
+    </div>
+    <p class="desc">
+      Два инструмента для работы с медиа. <strong>Audio Converter</strong> — десктопное приложение
+      на Flet для массовой конвертации аудио и видео в Opus (UI: о启ередный менеджер с прогресс-барами,
+      VBR/CVBR/CBR, моно/стерео). <strong>Media Converter</strong> — CLI-утилита для конвертации
+      изображений (JPEG, PNG, WebP, AVIF) и аудио, извлечения звука из видео и склейки аудиофайлов.
+    </p>
+    <div class="screenshots">
+      <figure>
+        <img src="portfolio_assets/audio_converter_add.png" alt="Audio Converter — добавление файлов" onclick="openLightbox(this.src)">
+        <figcaption>Добавление файлов в очередь</figcaption>
+      </figure>
+      <figure>
+        <img src="portfolio_assets/audio_converter_convert.png" alt="Audio Converter — процесс конвертации" onclick="openLightbox(this.src)">
+        <figcaption>Процесс конвертации с прогресс-баром</figcaption>
+      </figure>
+      <figure>
+        <img src="portfolio_assets/media_converter_help.png" alt="Media Converter — справка CLI" onclick="openLightbox(this.src)">
+        <figcaption>Media Converter — справка CLI</figcaption>
+      </figure>
+      <figure>
+        <img src="portfolio_assets/audio_gui_main.png" alt="Audio Converter GUI — главный экран" onclick="openLightbox(this.src)">
+        <figcaption>Главный экран Audio Converter (Flet)</figcaption>
+      </figure>
+      <figure>
+        <img src="portfolio_assets/audio_settings.png" alt="Audio Converter — настройки" onclick="openLightbox(this.src)">
+        <figcaption>Панель настроек (битрейт, режим, каналы)</figcaption>
+      </figure>
+      <figure>
+        <img src="portfolio_assets/audio_done.png" alt="Audio Converter — статус Done" onclick="openLightbox(this.src)">
+        <figcaption>Статус «Done» — очередь завершена</figcaption>
+      </figure>
+    </div>
+    <p style="color:#555;font-size:0.85rem;margin-top:8px;">📁 C:\PROJECTS\vibecode621-2</p>
+  </div>
+
+  <!-- 4. Image Studio -->
+  <div class="project">
+    <h2>Image Studio</h2>
+    <div class="tech">
+      <span>Electron</span><span>TypeScript</span><span>React</span><span>Vite</span><span>Zustand</span><span>SQLite</span><span>Sharp</span><span>Vitest</span>
+    </div>
+    <p class="desc">
+      Десктопная студия для пакетной генерации изображений через AI. Визуальный конструктор
+      рецептов: пользователь собирает блоки (ассеты, промпты, модели), компилирует их в задачи
+      и запускает очередь генерации. Поддержка Polza AI и OpenRouter. Полная история генераций
+      в локальной галерее с метаданными (промпт, модель, стоимость, токены).
+    </p>
+    <ul class="features">
+      <li>Визуальный конструктор рецептов (блоки asset + prompt)</li>
+      <li>Два режима: одинаковые ассеты + много промптов и уникальные задачи</li>
+      <li>Провайдеры: Polza AI, OpenRouter (Google Gemini, OpenAI, xAI Grok)</li>
+      <li>Очередь генерации с прогрессом, отменой, повтором</li>
+      <li>Галерея с историей: промпт, ассеты, модель, стоимость, токены</li>
+      <li>Локальная база SQLite (better-sqlite3)</li>
+      <li>Планирование через параллельные подагенты (Plan + Build)</li>
+      <li>6 документов документации (план, артбук UI, контракты, рефакторинг)</li>
+      <li>Unit-тесты, контрактные тесты, live-тесты с реальным API</li>
+    </ul>
+    <p style="color:#555;font-size:0.85rem;margin-top:4px;">📁 C:\PROJECTS\Image_GEN</p>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<script>
+function openLightbox(src) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('show');
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('show');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>
